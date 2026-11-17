@@ -82,12 +82,12 @@ def get_net_income_q(ticker, income, ticks):
     # ni_quarter_bar.show()
     return ni_quarter_bar
 
-def get_shareholder_equity(ticker, income, balance, ticks):
+def get_shareholder_equity(ticker, balance, ticks):
     # Graph yearly shareholder equity
     se_year_bar = px.bar(balance, x=balance.index,
                          y='StockholdersEquity', title=f"{ticker.info['shortName']} Yearly Shareholder's Equity", height=500)
     se_year_bar.update_layout(xaxis_title='Date', yaxis_title="Shareholder's Equity")
-    se_year_bar.update_xaxes(tickvals=income.index,
+    se_year_bar.update_xaxes(tickvals=balance.index,
                              ticktext=ticks)
     # se_year_bar.show()
     return se_year_bar
