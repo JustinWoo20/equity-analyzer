@@ -2,7 +2,7 @@ import pandas as pd
 import plotly.express as px
 
 
-def get_investor_confidence(ticker):
+def get_investor_confidence(ticker, con):
     # Obtain price targets based on analyst estimates
     analyst = ticker.analyst_price_targets
     holders = ticker.major_holders
@@ -30,6 +30,8 @@ def get_investor_confidence(ticker):
     forward_pe = info['forwardPE']
 
     # Add everything to a single dictionary
+    analyst['sector'] = sector
+    analyst['industry'] = industry
     analyst['upside_potential'] = upside_potential
     analyst['risk_adjusted'] = risk_adjusted
     analyst['insider_percentHeld'] = insiderPercentHeld
@@ -47,7 +49,17 @@ def get_investor_confidence(ticker):
 
     # Convert to a dataframe
     price_targets = pd.DataFrame.from_dict(data=analyst, orient='index', columns=['Quick Stats'] )
-    return price_targets, industry, sector
+
+    # Add industry ttm P/E and forward P/E estiamtes
+    peer_group_pe_query = pd.read_sql_query("SELECT TTM_PE, Forward_PE FROM industry WHERE Industry = ?", con=con,
+                                            params=(industry,), )
+    pg_ttm_pe = peer_group_pe_query.loc[0, 'TTM_PE']
+    pg_forward_pe = peer_group_pe_query.loc[0, 'Forward_PE']
+    pe_dict = {'industry_trailing_pe': pg_ttm_pe, 'industry_forward_pe': pg_forward_pe}
+    df_pe = pd.DataFrame.from_dict(pe_dict, orient='index', columns=['Quick Stats'])
+    price_targets = pd.concat([price_targets, df_pe])
+
+    return price_targets,
 
 def get_net_income_y(ticker, income, ticks):
     # Graphs yearly net income
