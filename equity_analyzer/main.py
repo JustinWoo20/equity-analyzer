@@ -1,7 +1,8 @@
 import csv
 from datetime import date
 from pathlib import Path
-from src.config import SCREENER_RESULTS, PEER_BENCHMARKS
+import pandas as pd
+from src.config import SCREENER_RESULTS, PEER_BENCHMARKS, EQUITY_ANALYSIS_RESULTS
 from src import get_financials, financial_metrics, earnings, technical_indicators
 import sqlite3 as sql
 
@@ -22,14 +23,14 @@ def choose_screener_file() -> Path:
     else:
         raise TypeError("Please enter a valid number")
 
-# Connect to peer group benchmarks
+# Connect to peer group benchmarks -------------------------------------------------------------------------------------
 year = date.today().year
 month = date.today().month
 
 sql_conn = sql.connect(PEER_BENCHMARKS / f"peer_benchmarks_{year}_{month}.db")
 sql_cur = sql_conn.cursor()
 
-# Choose whether to input an individual stock or retrieve a group from a csv file
+# Choose whether to input an individual stock or retrieve a group from a csv file --------------------------------------
 analyze_type = input('Would you like to analyze an individual stock or a group of stocks? \n'
                      'Please enter either "stock" or "group": ').lower().strip()
 
@@ -42,10 +43,21 @@ elif analyze_type == 'group':
     with open(target_file, 'r', newline='') as csvfile:
         reader = csv.DictReader(csvfile)
         target_list = [row['Symbol'] for row in reader]
-    print(target_list)
 
-# TODO: Go through and fix rename
+else:
+    raise SystemExit('Please input either "stock" or "group"')
 
+# Create pandas excel writer object ------------------------------------------------------------------------------------
+if analyze_type == 'stock':
+    writer = pd.ExcelWriter(EQUITY_ANALYSIS_RESULTS / f"{target_equity}_{year}_{month}.xlsx")
+
+else:
+    target_file_stem = target_file.stem
+    target_file_split = target_file_stem.split('_')
+    peer_group_name = target_file_split[0]
+    writer = pd.ExcelWriter(EQUITY_ANALYSIS_RESULTS / f"{peer_group_name}_{year}_{month}.xlsx")
+
+# Analyze --------------------------------------------------------------------------------------------------------------
 for stock in target_list:
     figs = []
     # Obtain stock ticker object and financial statements
@@ -84,7 +96,6 @@ for stock in target_list:
         continue
 
     # Earnings
-    # TODO: Begin adding everything to the main script
     df_eps, eps_bar = earnings.get_actual_hist_eps(ticker=ticker)
     figs.append(eps_bar)
     forward_eps_plot = earnings.get_hist_forward_eps(ticker=ticker, eps_previous=df_eps)
