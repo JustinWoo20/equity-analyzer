@@ -20,3 +20,4 @@ with open(_config_path) as f:
 DATA_DIR = (_config_root / _raw_config['data_dir']).resolve()
 PEER_BENCHMARKS = (_config_root / _raw_config['peer_benchmarks']).resolve()
 SCREENER_RESULTS = (_config_root / _raw_config['screener_results']).resolve()
+EQUITY_ANALYSIS_RESULTS = (_config_root / _raw_config['equity_analysis_results']).resolve()
