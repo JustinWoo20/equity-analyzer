@@ -10,6 +10,7 @@ def get_investor_confidence(ticker, con):
     info = ticker.info
     industry = info['industry']
     sector = info['sector']
+    symbol = info['symbol']
 
     insiderPercentHeld = round(holders.loc['insidersPercentHeld', 'Value'] * 100, 4)
     institutionsPercentHeld = round(holders.loc['institutionsPercentHeld', 'Value'] * 100, 4)
@@ -59,7 +60,7 @@ def get_investor_confidence(ticker, con):
     df_pe = pd.DataFrame.from_dict(pe_dict, orient='index', columns=['Quick Stats'])
     price_targets = pd.concat([price_targets, df_pe])
 
-    return price_targets,
+    return price_targets, symbol
 
 def get_net_income_y(ticker, income, ticks):
     # Graphs yearly net income
