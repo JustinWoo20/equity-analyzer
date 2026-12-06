@@ -51,7 +51,7 @@ def get_investor_confidence(ticker, con):
     # Convert to a dataframe
     price_targets = pd.DataFrame.from_dict(data=analyst, orient='index', columns=['Quick Stats'] )
 
-    # Add industry ttm P/E and forward P/E estiamtes
+    # Add industry ttm P/E and forward P/E estimates
     peer_group_pe_query = pd.read_sql_query("SELECT TTM_PE, Forward_PE FROM industry WHERE Industry = ?", con=con,
                                             params=(industry,), )
     pg_ttm_pe = peer_group_pe_query.loc[0, 'TTM_PE']

@@ -8,7 +8,7 @@ import plotly.graph_objects as go
 from src.config import SCREENER_RESULTS, PEER_BENCHMARKS, EQUITY_ANALYSIS_RESULTS
 from src import get_financials, financial_metrics, earnings, technical_indicators
 import sqlite3 as sql
-# TODO: Debug 
+
 def choose_screener_file() -> Path:
     files = sorted(Path(SCREENER_RESULTS).glob('*.csv'))
 
@@ -139,7 +139,7 @@ with pd.ExcelWriter(path, engine='xlsxwriter') as writer:
         om_values, om_bar = financial_metrics.get_operating_margin(ticker=ticker, income=income_y, ticks=years)
         figs.append(om_bar)
         om_q_values, om_bar_q = financial_metrics.get_operating_margin_q(ticker=ticker, income=income_q, ticks=quarters)
-        figs.append(om_q_values)
+        figs.append(om_bar_q)
 
         # Operating Margin Trend
         om_trend_y = financial_metrics.get_om_trend(ticker=ticker, om_data=om_values, ticks=years)
