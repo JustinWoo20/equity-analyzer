@@ -1,0 +1,8 @@
+pandas
+yfinance
+pyyaml
+plotly
+matplotlib
+ta
+xlsxwriter
+kaleido
