@@ -51,7 +51,7 @@ equity-analyzer
 1. **Clone the repo and enter it**
 ```bash
    git clone https://github.com/JustinWoo20/equity-analyzer.git
-   cd peer-benchmarks
+   cd equity-analyzer
 ```
 
 2. **Create the environment and install dependencies** (choose one)
